@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { IssueServiceInterface } from '../../issue-service-interface';
 import {
   IssueIntegrationCfg,
@@ -10,17 +10,15 @@ import { IssueTask, Task } from '../../../../features/tasks/task.model';
 import { OdooCfg } from './odoo.model';
 import { OdooApiService } from './odoo-api.service';
 import { first } from 'rxjs/operators';
-import { OdooIssue, OdooIssueReduced } from './odoo-issue.model';
+import { OdooIssueReduced } from './odoo-issue.model';
 import { IssueProviderService } from '../../issue-provider.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OdooCommonInterfacesService implements IssueServiceInterface {
-  constructor(
-    private _odooApiService: OdooApiService,
-    private _issueProviderService: IssueProviderService,
-  ) {}
+  private _odooApiService = inject(OdooApiService);
+  private _issueProviderService = inject(IssueProviderService);
 
   isEnabled(cfg: IssueIntegrationCfg): boolean {
     return (cfg as OdooCfg).isEnabled;

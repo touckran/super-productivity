@@ -5,7 +5,6 @@ import {
 import { IssueProviderOdoo } from '../../issue.model';
 import { ISSUE_PROVIDER_COMMON_FORM_FIELDS } from '../../common-issue-form-stuff.const';
 import { OdooCfg } from './odoo.model';
-import { T } from '../../../../t.const';
 
 export const DEFAULT_ODOO_CFG: OdooCfg = {
   isEnabled: false,

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
@@ -9,7 +9,7 @@ import { OdooIssue } from './odoo-issue.model';
   providedIn: 'root',
 })
 export class OdooApiService {
-  constructor(private _http: HttpClient) {}
+  private _http = inject(HttpClient);
 
   private _jsonRpc(
     cfg: OdooCfg,
