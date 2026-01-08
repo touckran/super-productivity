@@ -41,6 +41,7 @@ import {
   DEFAULT_CLICKUP_CFG,
   CLICKUP_CONFIG_FORM_SECTION,
 } from './providers/clickup/clickup.const';
+import { DEFAULT_ODOO_CFG, ODOO_CONFIG_FORM_SECTION } from './providers/odoo/odoo.const';
 
 export const DELAY_BEFORE_ISSUE_POLLING = 8000;
 
@@ -55,6 +56,7 @@ export const ICAL_TYPE: IssueProviderKey = 'ICAL';
 export const TRELLO_TYPE: IssueProviderKey = 'TRELLO';
 export const LINEAR_TYPE: IssueProviderKey = 'LINEAR';
 export const CLICKUP_TYPE: IssueProviderKey = 'CLICKUP';
+export const ODOO_TYPE: IssueProviderKey = 'ODOO';
 
 export const ISSUE_PROVIDER_TYPES: IssueProviderKey[] = [
   GITLAB_TYPE,
@@ -68,6 +70,7 @@ export const ISSUE_PROVIDER_TYPES: IssueProviderKey[] = [
   REDMINE_TYPE,
   LINEAR_TYPE,
   CLICKUP_TYPE,
+  ODOO_TYPE,
 ] as const;
 
 export const ISSUE_PROVIDER_ICON_MAP = {
@@ -82,6 +85,7 @@ export const ISSUE_PROVIDER_ICON_MAP = {
   [REDMINE_TYPE]: 'redmine',
   [LINEAR_TYPE]: 'linear',
   [CLICKUP_TYPE]: 'clickup',
+  [ODOO_TYPE]: 'odoo',
 } as const;
 
 export const ISSUE_PROVIDER_HUMANIZED = {
@@ -96,6 +100,7 @@ export const ISSUE_PROVIDER_HUMANIZED = {
   [REDMINE_TYPE]: 'Redmine',
   [LINEAR_TYPE]: 'Linear',
   [CLICKUP_TYPE]: 'ClickUp',
+  [ODOO_TYPE]: 'Odoo',
 } as const;
 
 export const DEFAULT_ISSUE_PROVIDER_CFGS = {
@@ -110,6 +115,7 @@ export const DEFAULT_ISSUE_PROVIDER_CFGS = {
   [REDMINE_TYPE]: DEFAULT_REDMINE_CFG,
   [LINEAR_TYPE]: DEFAULT_LINEAR_CFG,
   [CLICKUP_TYPE]: DEFAULT_CLICKUP_CFG,
+  [ODOO_TYPE]: DEFAULT_ODOO_CFG,
 } as const;
 
 export const ISSUE_PROVIDER_FORM_CFGS_MAP = {
@@ -124,6 +130,7 @@ export const ISSUE_PROVIDER_FORM_CFGS_MAP = {
   [REDMINE_TYPE]: REDMINE_CONFIG_FORM_SECTION,
   [LINEAR_TYPE]: LINEAR_CONFIG_FORM_SECTION,
   [CLICKUP_TYPE]: CLICKUP_CONFIG_FORM_SECTION,
+  [ODOO_TYPE]: ODOO_CONFIG_FORM_SECTION,
 } as const;
 
 const DEFAULT_ISSUE_STRS: { ISSUE_STR: string; ISSUES_STR: string } = {
@@ -150,6 +157,7 @@ export const ISSUE_STR_MAP: { [key: string]: { ISSUE_STR: string; ISSUES_STR: st
     [REDMINE_TYPE]: DEFAULT_ISSUE_STRS,
     [LINEAR_TYPE]: DEFAULT_ISSUE_STRS,
     [CLICKUP_TYPE]: DEFAULT_ISSUE_STRS,
+    [ODOO_TYPE]: DEFAULT_ISSUE_STRS,
   } as const;
 
 export const ISSUE_PROVIDER_DEFAULT_COMMON_CFG: Omit<

@@ -163,6 +163,7 @@ export class GlobalThemeService {
       ['redmine', 'assets/icons/redmine.svg'],
       ['linear', 'assets/icons/linear.svg'],
       ['clickup', 'assets/icons/clickup.svg'],
+      ['odoo', 'assets/icons/odoo.svg'],
       // trello icon
       ['trello', 'assets/icons/trello.svg'],
       ['calendar', 'assets/icons/calendar.svg'],

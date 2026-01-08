@@ -725,6 +725,31 @@
         "NOTE_ADDED": "Note sauvegardée"
       }
     },
+    "ODOO": {
+      "DIALOG_INITIAL": {
+        "TITLE": "Configurer Odoo pour le projet"
+      },
+      "FORM": {
+        "HOST": "URL de l'hôte (ex: https://mon-instance-odoo.com)",
+        "DB": "Nom de la base de données",
+        "USER": "Utilisateur (Email ou Login)",
+        "PASSWORD": "Mot de passe ou clé API",
+        "DEFAULT_PROJECT_ID": "ID de projet Odoo par défaut (optionnel, pour les imports)",
+        "SCOPE": "Portée",
+        "SCOPE_ALL": "Toutes les tâches",
+        "SCOPE_ASSIGNED": "Assignées à moi",
+        "SCOPE_CREATED": "Créées par moi"
+      },
+      "FORM_SECTION": {
+        "HELP": "<p>Configurez votre connexion Odoo. Vous avez besoin de l'URL de l'hôte, du nom de la base de données et de vos identifiants utilisateur.</p>",
+        "TITLE": "Odoo"
+      },
+      "S": {
+        "ERR_UNKNOWN": "Odoo : Erreur inconnue {{statusCode}} {{errorMsg}}",
+        "CONNECTION_SUCCESS": "Odoo : Connexion réussie !",
+        "CONNECTION_ERROR": "Odoo : Échec de la connexion"
+      }
+    },
     "OPEN_PROJECT": {
       "CFG_CMP": {
         "ALWAYS_ASK": "Toujours ouvrir la boîte de dialogue",

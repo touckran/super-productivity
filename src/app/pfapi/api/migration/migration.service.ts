@@ -63,10 +63,36 @@ export class MigrationService<MD extends ModelCfgs> {
   }> {
     const cfg = this._pfapiMain.cfg;
     const codeModelVersion = cfg?.crossModelVersion;
-    if (
-      typeof codeModelVersion !== 'number' ||
-      dataInCrossModelVersion === codeModelVersion
-    ) {
+
+    // --- ODOO CLEANUP PATCH ---
+    let isOdooCleanupPerformed = false;
+    try {
+      if (dataIn && (dataIn as any).issueProvider) {
+        const issueProviderModel = (dataIn as any).issueProvider;
+        if (issueProviderModel && issueProviderModel.ids && issueProviderModel.entities) {
+          issueProviderModel.ids.forEach((id: string) => {
+            const entity = issueProviderModel.entities[id];
+            if (entity && entity.issueProviderKey === 'ODOO' && entity.defaultProjectId) {
+              console.log(
+                'MigrationService: Cleaning up invalid defaultProjectId from Odoo provider',
+                id,
+                entity.defaultProjectId,
+              );
+              entity.defaultProjectId = null;
+              isOdooCleanupPerformed = true;
+            }
+          });
+        }
+      }
+    } catch (e) {
+      console.error('Odoo cleanup failed', e);
+    }
+    // ---------------------------
+    if (typeof codeModelVersion !== 'number') {
+      throw new ImpossibleError('codeModelVersion is not a number');
+    }
+
+    if (!isOdooCleanupPerformed && dataInCrossModelVersion === codeModelVersion) {
       PFLog.normal(`${MigrationService.L}.${this.migrate.name}() no migration needed`, {
         dataInCrossModelVersion,
         codeModelVersion,
@@ -77,6 +103,16 @@ export class MigrationService<MD extends ModelCfgs> {
         wasMigrated: false,
       };
     }
+
+    // If we only did cleanup but versions match, we still need to say we migrated to save the data
+    if (isOdooCleanupPerformed && dataInCrossModelVersion === codeModelVersion) {
+      return {
+        dataAfter: dataIn,
+        versionAfter: dataInCrossModelVersion,
+        wasMigrated: true,
+      };
+    }
+
     if (dataInCrossModelVersion > codeModelVersion) {
       // TODO implement migrate down
       // if (cfg?.crossModelBackwardMigrations) {

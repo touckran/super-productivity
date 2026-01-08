@@ -243,7 +243,8 @@ export type CustomCfgSection =
   | 'JIRA_CFG'
   | 'SIMPLE_COUNTER_CFG'
   | 'OPENPROJECT_CFG'
-  | 'CLICKUP_CFG';
+  | 'CLICKUP_CFG'
+  | 'ODOO_CFG';
 
 // Intermediate model
 export interface ConfigFormSection<FormModel> {

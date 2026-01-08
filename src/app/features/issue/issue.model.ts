@@ -21,6 +21,8 @@ import { LinearCfg } from './providers/linear/linear.model';
 import { LinearIssue, LinearIssueReduced } from './providers/linear/linear-issue.model';
 import { ClickUpCfg } from './providers/clickup/clickup.model';
 import { ClickUpTask, ClickUpTaskReduced } from './providers/clickup/clickup-issue.model';
+import { OdooCfg } from './providers/odoo/odoo.model';
+import { OdooIssue, OdooIssueReduced } from './providers/odoo/odoo-issue.model';
 import { EntityState } from '@ngrx/entity';
 import {
   CalendarProviderCfg,
@@ -44,7 +46,8 @@ export type IssueProviderKey =
   | 'TRELLO'
   | 'REDMINE'
   | 'LINEAR'
-  | 'CLICKUP';
+  | 'CLICKUP'
+  | 'ODOO';
 
 export type IssueIntegrationCfg =
   | JiraCfg
@@ -57,7 +60,8 @@ export type IssueIntegrationCfg =
   | TrelloCfg
   | RedmineCfg
   | LinearCfg
-  | ClickUpCfg;
+  | ClickUpCfg
+  | OdooCfg;
 
 export enum IssueLocalState {
   OPEN = 'OPEN',
@@ -78,6 +82,7 @@ export interface IssueIntegrationCfgs {
   REDMINE?: RedmineCfg;
   LINEAR?: LinearCfg;
   CLICKUP?: ClickUpCfg;
+  ODOO?: OdooCfg;
 }
 
 export type IssueData =
@@ -91,7 +96,8 @@ export type IssueData =
   | RedmineIssue
   | TrelloIssue
   | LinearIssue
-  | ClickUpTask;
+  | ClickUpTask
+  | OdooIssue;
 
 export type IssueDataReduced =
   | GithubIssueReduced
@@ -104,7 +110,8 @@ export type IssueDataReduced =
   | RedmineIssue
   | TrelloIssueReduced
   | LinearIssueReduced
-  | ClickUpTaskReduced;
+  | ClickUpTaskReduced
+  | OdooIssueReduced;
 
 export type IssueDataReducedMap = {
   [K in IssueProviderKey]: K extends 'JIRA'
@@ -129,7 +136,9 @@ export type IssueDataReducedMap = {
                       ? LinearIssueReduced
                       : K extends 'CLICKUP'
                         ? ClickUpTaskReduced
-                        : never;
+                        : K extends 'ODOO'
+                          ? OdooIssueReduced
+                          : never;
 };
 
 // TODO: add issue model to the IssueDataReducedMap
@@ -214,6 +223,10 @@ export interface IssueProviderClickUp extends IssueProviderBase, ClickUpCfg {
   issueProviderKey: 'CLICKUP';
 }
 
+export interface IssueProviderOdoo extends IssueProviderBase, OdooCfg {
+  issueProviderKey: 'ODOO';
+}
+
 export type IssueProvider =
   | IssueProviderJira
   | IssueProviderGithub
@@ -225,7 +238,8 @@ export type IssueProvider =
   | IssueProviderRedmine
   | IssueProviderTrello
   | IssueProviderLinear
-  | IssueProviderClickUp;
+  | IssueProviderClickUp
+  | IssueProviderOdoo;
 
 export type IssueProviderTypeMap<T extends IssueProviderKey> = T extends 'JIRA'
   ? IssueProviderJira
@@ -249,4 +263,6 @@ export type IssueProviderTypeMap<T extends IssueProviderKey> = T extends 'JIRA'
                     ? IssueProviderLinear
                     : T extends 'CLICKUP'
                       ? IssueProviderClickUp
-                      : never;
+                      : T extends 'ODOO'
+                        ? IssueProviderOdoo
+                        : never;

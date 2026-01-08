@@ -743,6 +743,23 @@
         "NOTE_ADDED": "Note saved"
       }
     },
+    "ODOO": {
+      "FORM": {
+        "HOST": "Host URL (e.g. https://odoo.example.com)",
+        "DATABASE": "Database Name",
+        "USER": "User Email",
+        "PASSWORD": "Password / API Key",
+        "DEFAULT_PROJECT_ID": "Default Project ID (Optional)"
+      },
+      "FORM_SECTION": {
+        "TITLE": "Odoo",
+        "HELP": "Configure your Odoo connection. Ensure JSON-RPC access is enabled."
+      },
+      "ISSUE_STRINGS": {
+        "ISSUE_STR": "Task",
+        "ISSUES_STR": "Tasks"
+      }
+    },
     "OPEN_PROJECT": {
       "CFG_CMP": {
         "ALWAYS_ASK": "Always open dialog",
